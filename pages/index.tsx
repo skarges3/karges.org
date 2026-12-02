@@ -2,7 +2,7 @@ import Layout from "../components/layout";
 
 export default function Home() {
   return (
-    <Layout>
+    <Layout home>
       <section className="space-y-4">
         <p>Hi. I&rsquo;m Spencer Karges.</p>
         <p>
