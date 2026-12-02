@@ -1,20 +1,23 @@
 import Head from "next/head";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const SITE_TITLE = "Spencer Karges";
 const SITE_DESCRIPTION = "Spencer Karges, developer and designer.";
 
 const links = [
-  { href: "https://eskargeaux.co", label: "Portfolio" },
-  { href: "https://github.com/skarges3", label: "GitHub" },
+  { href: "/portfolio", label: "Portfolio", external: false },
+  { href: "https://github.com/skarges3", label: "GitHub", external: true },
 ];
 
 export default function Layout({
   title,
+  home = false,
   children,
 }: {
   title?: string;
+  home?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -47,7 +50,15 @@ export default function Layout({
             alt="Illustration of me, my partner Sarah, and our cat Theo."
           />
           <div>
-            <h1 className="text-3xl font-bold">Spencer Karges</h1>
+            {home ? (
+              <h1 className="text-3xl font-bold">Spencer Karges</h1>
+            ) : (
+              <p className="text-3xl font-bold">
+                <Link href="/" className="text-inherit no-underline dark:text-inherit">
+                  Spencer Karges
+                </Link>
+              </p>
+            )}
             <p className="opacity-80">Developer &amp; Designer</p>
           </div>
         </header>
@@ -55,11 +66,20 @@ export default function Layout({
         <footer className="mt-12">
           <nav>
             <ul className="flex gap-4 text-base">
-              {links.map(({ href, label }) => (
+              {!home && (
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+              )}
+              {links.map(({ href, label, external }) => (
                 <li key={href}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {label}
-                  </a>
+                  {external ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {label}
+                    </a>
+                  ) : (
+                    <Link href={href}>{label}</Link>
+                  )}
                 </li>
               ))}
             </ul>
