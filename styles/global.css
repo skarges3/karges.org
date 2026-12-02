@@ -1,24 +1,11 @@
 @tailwind base;
 @layer base {
   html {
-    @apply bg-slate-50 dark:bg-slate-900 dark:text-slate-100 text-slate-900 scroll-smooth
-  }
-  summary {
-    cursor: pointer;
-    list-style: none;
-    position: relative;
-  }
-  
-  summary::-webkit-details-marker {
-    display: none;
+    @apply bg-slate-50 dark:bg-slate-900 dark:text-slate-100 text-slate-900;
   }
 
   a {
-    @apply text-lime-800 underline underline-offset-2 decoration-1 dark:text-lime-400
-  }
-
-  li::marker {
-    @apply text-lime-800 dark:text-lime-400
+    @apply text-lime-800 underline underline-offset-2 decoration-1 dark:text-lime-400;
   }
 }
 @tailwind components;
