@@ -1,120 +1,34 @@
 import Head from "next/head";
 import Image from "next/image";
-import { usePathname } from 'next/navigation'
-import Link from "next/link";
 import React from "react";
-import { useInView } from "react-intersection-observer";
-import { BLOG_TITLE, BLOG_SUBTITLE } from "../lib/constants";
-const profilePic = "/images/Profile-Illustration.JPG";
-const sassyPic = "/images/me-gameboy.jpg";
-const previewImage = "/images/preview_image.jpg";
 
-function ProfilePicture() {
-  return (
-    <div className="group p-1 relative">
-      <Image
-        priority
-        className="rounded-full mx-auto w-32 h-32 object-cover group-hover:hidden"
-        src={profilePic}
-        height={144}
-        width={144}
-        alt="Profile Pic, Illustration of me, my partner Sarah, and our cat Theo."
-      />
-      <Image
-        priority
-        className="rounded-full mx-auto w-32 h-32 object-cover hidden group-hover:block"
-        src={sassyPic}
-        height={144}
-        width={144}
-        alt="Profile Pic, Me looking up from playing gameboy, Age 8?"
-      />
-      <span className="invisible group-hover:visible absolute bottom-1/2 right-1/2">
-        it me
-      </span>
-    </div>
-  );
-}
+const SITE_TITLE = "Spencer Karges";
+const SITE_DESCRIPTION = "Spencer Karges, developer and designer.";
 
-const headerContent = (inView, revealClasses) => {
-  return (
-    <>
-      <span
-        className={`-left-1 md:-left-2 ${revealClasses} ${
-          inView ? "opacity-100" : "opacity-20"
-        }`}
-      >
-        Spencer
-        <br />
-        Karges
-      </span>
-      <span
-        className={`-right-1 md:-right-2 ${revealClasses} ${
-          inView ? "opacity-100" : "opacity-20"
-        }`}
-      >
-        Developer
-        <br />
-        &amp; Designer
-      </span>
-    </>
-  );
-}
-
-const StickyNav = () => {
-  const { ref, inView } = useInView({
-    /* Optional options */
-    threshold: 0,
-    rootMargin: "-100px",
-  });
-
-  const revealClasses =
-    "text-3xl md:text-5xl font-bold fixed -top-3 transition-opacity duration-500";
-
-  return (
-    <div ref={ref}>
-      <header className="overflow-hidden flex align-center justify-center">
-        {usePathname() === "/" ? (
-          <h1 className="overflow-hidden flex align-center justify-center">
-            {headerContent(inView, revealClasses)}
-          </h1>
-        ) : (
-          <div className="overflow-hidden flex align-center justify-center">
-            {headerContent(inView, revealClasses)}
-          </div>
-        )}
-        <div className="p-4">
-          <Link href="/" aria-label="Back to Home" className="hover:text-white">
-            <ProfilePicture />
-          </Link>
-        </div>
-      </header>
-    </div>
-  );
-};
+const links = [
+  { href: "https://eskargeaux.co", label: "Portfolio" },
+  { href: "https://github.com/skarges3", label: "GitHub" },
+];
 
 export default function Layout({
-  children
+  title,
+  children,
 }: {
-  children: React.ReactNode
+  title?: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div>
-      <a
-        className="focus:not-sr-only focus:absolute focus:p-4 font-bold text-black no-underline bg-white sr-only z-10"
-        href="#content"
-      >
-        Skip to content
-      </a>
+    <>
       <Head>
         <link rel="icon" type="image/svg+xml" href="https://fav.farm/🔰" />
         <link rel="mask-icon" href="https://fav.farm/🔰" color="#ff0000" />
-        <title>{BLOG_TITLE}</title>
-        <meta name="description" content={BLOG_SUBTITLE} />
+        <title>{title ? `${title} - ${SITE_TITLE}` : SITE_TITLE}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
         <meta
           property="og:image"
-          content={`https://www.karges.org/${previewImage}`}
+          content="https://www.karges.org/images/preview_image.jpg"
         />
-        <meta name="og:title" content={BLOG_TITLE} />
+        <meta property="og:title" content={SITE_TITLE} />
         <meta name="twitter:card" content="summary_large_image" />
         <script
           defer
@@ -122,45 +36,36 @@ export default function Layout({
           src="https://plausible.io/js/plausible.js"
         ></script>
       </Head>
-      <StickyNav/>
-      <main
-        id="content"
-        className="max-w-prose px-4 mx-auto my-12 font-sans text-lg"
-      >
-        {children}
-        {usePathname() !== "/" && (
-          <div className="py-4 my-4">
-            <Link href="/">← Back to home</Link>
+      <main className="max-w-prose px-4 mx-auto my-16 font-sans text-lg">
+        <header className="flex items-center gap-6 mb-12">
+          <Image
+            priority
+            className="rounded-full w-24 h-24 object-cover"
+            src="/images/Profile-Illustration.JPG"
+            height={144}
+            width={144}
+            alt="Illustration of me, my partner Sarah, and our cat Theo."
+          />
+          <div>
+            <h1 className="text-3xl font-bold">Spencer Karges</h1>
+            <p className="opacity-80">Developer &amp; Designer</p>
           </div>
-        )}
+        </header>
+        {children}
+        <footer className="mt-12">
+          <nav>
+            <ul className="flex gap-4 text-base">
+              {links.map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </footer>
       </main>
-      <footer className="max-w-prose px-4 mx-auto my-12 font-sans text-lg">
-        <nav>
-          <ul className="flex gap-4 text-sm">
-            <li>
-              <Link href="/rss.xml">RSS</Link>
-            </li>
-            <li>
-              <a
-                href="https://eskargeaux.co"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Portfolio
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/skarges3"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Github
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </footer>
-    </div>
+    </>
   );
 }
