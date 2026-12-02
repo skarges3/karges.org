@@ -28,6 +28,28 @@ const img = (
 // Featured projects first, newest to oldest, then earlier work.
 export const projects: Project[] = [
   {
+    slug: "the-inlet",
+    title: "The Inlet",
+    excerpt: "A quiet front door for a psychotherapy practice in Virginia.",
+    tags: ["design", "development", "next.js"],
+    link: "https://www.theinletpsychotherapy.com",
+    featured: true,
+    thumbnail: "/images/portfolio/inlet-thumb.jpg",
+    thesis:
+      "How should a therapy practice feel online before the first session? Like the place itself: calm, warm, and unhurried, with every practical answer one click away.",
+    images: [
+      img("inlet-01.jpg", "The Inlet homepage hero", 1600, 1000),
+      img("inlet-02.jpg", "Introduction beside an arch-framed photo of the office", 1600, 923),
+      img("inlet-03.jpg", "“A Specialized Approach to Care” section", 1600, 1090),
+    ],
+    contributions: [
+      "Next.js site, statically rendered for speed",
+      "Soft, arch-framed visual language drawn from the practice’s logo",
+      "Privacy-first contact: a prefilled email instead of a form, so no health information is collected on the site",
+      "Plain-language services, insurance, and fee pages",
+    ],
+  },
+  {
     slug: "mofad",
     title: "Museum of Food and Drink",
     excerpt:
