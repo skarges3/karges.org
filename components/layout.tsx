@@ -20,6 +20,17 @@ export default function Layout({
   home?: boolean;
   children: React.ReactNode;
 }) {
+  const avatar = (
+    <Image
+      priority
+      className="avatar rounded-full w-24 h-24 object-cover"
+      src="/images/Profile-Illustration.JPG"
+      height={144}
+      width={144}
+      alt="Illustration of me, my partner Sarah, and our cat Theo."
+    />
+  );
+
   return (
     <>
       <Head>
@@ -41,25 +52,24 @@ export default function Layout({
       </Head>
       <main className="max-w-prose px-4 mx-auto my-16 font-sans text-lg">
         <header className="flex items-center gap-6 mb-12">
-          <Image
-            priority
-            className="rounded-full w-24 h-24 object-cover"
-            src="/images/Profile-Illustration.JPG"
-            height={144}
-            width={144}
-            alt="Illustration of me, my partner Sarah, and our cat Theo."
-          />
+          {home ? (
+            avatar
+          ) : (
+            <Link href="/" aria-label="Home" className="shrink-0 rounded-full">
+              {avatar}
+            </Link>
+          )}
           <div>
             {home ? (
-              <h1 className="text-3xl font-bold">Spencer Karges</h1>
+              <h1 className="site-name text-3xl font-bold">Spencer Karges</h1>
             ) : (
-              <p className="text-3xl font-bold">
+              <p className="site-name text-3xl font-bold">
                 <Link href="/" className="text-inherit no-underline dark:text-inherit">
                   Spencer Karges
                 </Link>
               </p>
             )}
-            <p className="opacity-80">Developer &amp; Designer</p>
+            <p className="site-role opacity-80">Developer &amp; Designer</p>
           </div>
         </header>
         {children}

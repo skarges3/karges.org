@@ -10,3 +10,46 @@
 }
 @tailwind components;
 @tailwind utilities;
+
+/* View transitions: the header stays put while the page content cross-fades. */
+@view-transition {
+  navigation: auto;
+}
+
+.avatar {
+  view-transition-name: avatar;
+}
+.site-name {
+  view-transition-name: site-name;
+}
+.site-role {
+  view-transition-name: site-role;
+}
+
+::view-transition-old(root) {
+  animation: 150ms ease-in both vt-fade-out;
+}
+::view-transition-new(root) {
+  animation: 250ms ease-out 50ms both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
